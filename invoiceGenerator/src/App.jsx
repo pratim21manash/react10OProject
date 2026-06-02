@@ -1,121 +1,96 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import React, { useState } from "react"
+import "animate.css"
+import "./App.css"
+import { ChevronRight, Plus, Printer } from "lucide-react"
+import { Button, Drawer, Form, Input, Tooltip } from "antd"
 
-function App() {
-  const [count, setCount] = useState(0)
+const App = () => {
+  const [open, setOpen] = useState(false)
+
+  const handleClose = () => {
+    setOpen(false)
+  }
+
+  const formSchema = [
+    {
+      label: "Company name",
+      name: "companyName",
+      required: true
+    },
+    {
+      label: "Company email",
+      name: "companyEmail",
+      required: true
+    },
+    {
+      label: "Company Address",
+      name: "companyAddress",
+      required: true
+    },
+    {
+      label: "Company state",
+      name: "companyState",
+      required: true
+    },
+    {
+      label: "Company country",
+      name: "companyCountry",
+      required: true
+    },
+    {
+      label: "Company Pincode",
+      name: "CompanyPincode",
+      required: true
+    }
+  ]
+
+  const generateInvoice = (values) => {
+    console.log(values)
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
+    <div className="bg-red-200 min-h-screen">
+      <div>
+
+      </div>
+      <div className="fixed -translate-y-1/2 top-1/2 left-0 bg-white rounded-r-lg p-6 flex flex-col gap-4 shadow-lg">
+          <Tooltip title="Create a new invoice">
+            <button onClick={()=>setOpen(true)} className="bg-blue-500 text-white p-2 rounded hover:scale-105 transition duration-300 active:scale-80">
+              <Plus />
+            </button>
+          </Tooltip>
+        
+          <Tooltip title="Print your invoice">
+            <button className="bg-blue-500 text-white p-2 rounded hover:scale-105 transition duration-300 active:scale-80">
+              <Printer />
+            </button>
+          </Tooltip>
+      </div>
+      <Drawer open={open} onClose={handleClose} title="Create a new Invoice" size={720}>
         <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+          <Form layout="vertical" onFinish={generateInvoice}>
+            {
+              formSchema.map((item, index)=>(
+                <Form.Item
+                  key={index}
+                  label={<h1 className="font-medium text-base">{item.label}</h1>}
+                  name={item.name}
+                  rules={[{required: item.required}]}
+                >
+                  <Input 
+                    size="large"
+                  />
+                </Form.Item>
+              ))
+            }
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+            <Form.Item>
+              <Button size="large" htmlType="submit" type="primary">Generate</Button>
+            </Form.Item>
+          </Form>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      </Drawer>
+    </div>
   )
 }
 
